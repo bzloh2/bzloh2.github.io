@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Arrange Mac windows without manual resizing. Drag a window to an enabled screen edge with Window Smusher.">
+    <title>Downloads — Window Smusher</title>
+    <link rel="stylesheet" href="/css/nav.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="site-nav" id="site-nav">
+        <div class="site-nav-inner">
+            <a href="/" class="site-nav-name">Brian Loh</a>
+            <div class="site-nav-links">
+                <a href="mailto:bloh0408@gmail.com" class="site-nav-link nav-email">📧 Email Me</a>
+                <a href="/" class="site-nav-link nav-dev">💻 Developer</a>
+                <a href="/socialmedia/" class="site-nav-link nav-social">🎥 Social</a>
+                <a href="/gallery/" class="site-nav-link nav-gallery">📸 Gallery</a>
+                <a href="/downloads/" class="site-nav-link nav-downloads" aria-current="page">⬇ Downloads</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="download-hero">
+            <div class="download-hero-inner">
+                <h1>Window Smusher</h1>
+                <p class="hero-copy">Arrange windows with a quick edge drag.</p>
+                <div class="hero-actions">
+                    <a class="download-button" href="https://github.com/bzloh2/Window-Smusher/releases/latest/download/Window-Smusher-macOS-universal.dmg">
+                        Download for macOS
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="demo-section" aria-labelledby="demo-title">
+            <div class="demo-layout">
+                <div class="demo-copy">
+                    <p class="eyebrow">How it works</p>
+                    <h2 id="demo-title">Drag to an edge.</h2>
+                    <p>It resizes only after reaching an enabled edge.</p>
+                </div>
+                <div class="demo-stage is-playing" id="window-smush-demo" role="group" aria-label="Window resize demo">
+                    <span class="demo-screen-label">Dragging to the right edge</span>
+                    <button class="demo-reset" type="button" aria-label="Reset demo" title="Reset demo">↻</button>
+                    <div class="demo-window">
+                        <div class="demo-window-bar" aria-label="Window title bar">
+                            <span class="demo-window-dot"></span>
+                            <span class="demo-window-dot"></span>
+                            <span class="demo-window-dot"></span>
+                            <span class="demo-window-title">Window</span>
+                        </div>
+                        <div class="demo-window-content">
+                            <span></span><span></span><span></span><span></span>
+                        </div>
+                    </div>
+                    <span class="demo-pointer" aria-hidden="true"></span>
+                    <span class="demo-edge-label">screen edge</span>
+                    <button class="demo-try" type="button">Try it yourself</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="install-section" aria-labelledby="install-title">
+            <div class="section-heading">
+                <h2 id="install-title">Install Window Smusher</h2>
+            </div>
+
+            <div class="steps-grid">
+                <article class="step-card">
+                    <div class="step-visual download-visual" role="img" aria-label="Illustration of a Window Smusher disk image download">
+                        <div class="mock-browser">
+                            <div class="mock-browser-bar"><i></i><i></i><i></i><span>Download</span></div>
+                            <div class="mock-download">
+                                <span class="mock-download-label">MAC APP</span>
+                                <strong>Window Smusher</strong>
+                                <div class="mock-file"><span aria-hidden="true">▧</span> Window-Smusher-macOS-universal.dmg</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="step-copy">
+                        <span class="step-number">1.</span>
+                        <h3>Download</h3>
+                    </div>
+                </article>
+
+                <article class="step-card">
+                    <div class="step-visual finder-visual" role="img" aria-label="Illustration of dragging the Window Smusher app icon onto the Applications folder in a mounted disk image">
+                        <div class="mock-finder">
+                            <div class="mock-window-bar"><i></i><i></i><i></i><span>Window Smusher</span></div>
+                            <div class="mock-finder-content">
+                                <div class="mock-app">
+                                    <div class="app-icon"><span>W</span></div>
+                                    <strong>Window Smusher</strong>
+                                </div>
+                                <span class="drag-arrow" aria-hidden="true">⟶</span>
+                                <div class="mock-app">
+                                    <div class="folder-icon"><span aria-hidden="true">▰</span></div>
+                                    <strong>Applications</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="step-copy">
+                        <span class="step-number">2.</span>
+                        <h3>Move to Applications</h3>
+                    </div>
+                </article>
+
+                <article class="step-card">
+                    <div class="step-visual settings-visual" role="img" aria-label="Illustration of enabling Window Smusher in macOS Accessibility settings">
+                        <div class="mock-settings">
+                            <div class="settings-title">Privacy &amp; Security</div>
+                            <div class="settings-row"><span>Location Services</span></div>
+                            <div class="settings-row"><span>Full Disk Access</span></div>
+                            <div class="settings-row selected"><span>Accessibility</span></div>
+                            <div class="permission-card">
+                                <div class="permission-icon">W</div>
+                                <div><strong>Window Smusher</strong><small>Control windows in other apps</small></div>
+                                <span class="toggle-on" aria-label="enabled"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="step-copy">
+                        <span class="step-number">3.</span>
+                        <div class="step-copy-text">
+                            <h3>Allow Accessibility</h3>
+                            <p class="step-note">Accessibility access is used only to detect your drag and resize windows. Window Smusher does not collect or send your personal data.</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="downloads-footer">
+        <a href="https://github.com/bzloh2/Window-Smusher">View the source on GitHub</a>
+    </footer>
+
+    <script>
+        const siteNav = document.getElementById('site-nav');
+        window.addEventListener('scroll', () => {
+            siteNav.classList.toggle('scrolled', window.scrollY > 10);
+        });
+
+        const demoStage = document.getElementById('window-smush-demo');
+        const demoWindow = demoStage.querySelector('.demo-window');
+        const demoWindowBar = demoStage.querySelector('.demo-window-bar');
+        const demoTry = demoStage.querySelector('.demo-try');
+        const demoReset = demoStage.querySelector('.demo-reset');
+        const demoLabel = demoStage.querySelector('.demo-screen-label');
+        let drag = null;
+
+        const resetDemo = () => {
+            if (drag && demoWindowBar.hasPointerCapture(drag.pointerId)) {
+                demoWindowBar.releasePointerCapture(drag.pointerId);
+            }
+            drag = null;
+            demoStage.classList.remove('is-interactive', 'is-dragging', 'is-playing');
+            demoWindow.style.removeProperty('left');
+            demoWindow.style.removeProperty('width');
+            demoLabel.textContent = 'Dragging to the right edge';
+            demoTry.hidden = false;
+            void demoStage.offsetWidth;
+            demoStage.classList.add('is-playing');
+        };
+
+        demoTry.addEventListener('click', () => {
+            demoStage.classList.remove('is-playing');
+            demoStage.classList.add('is-interactive');
+            demoWindow.style.left = '8%';
+            demoWindow.style.width = '70%';
+            demoLabel.textContent = 'Drag the title bar to the right edge';
+            demoTry.hidden = true;
+            demoTry.blur();
+        });
+
+        demoReset.addEventListener('click', resetDemo);
+
+        window.addEventListener('scroll', () => {
+            if (!demoStage.classList.contains('is-interactive')) return;
+
+            const stageRect = demoStage.getBoundingClientRect();
+            if (stageRect.bottom <= 0 || stageRect.top >= window.innerHeight) {
+                resetDemo();
+            }
+        }, { passive: true });
+
+        demoWindowBar.addEventListener('pointerdown', event => {
+            if (!demoStage.classList.contains('is-interactive') || event.button !== 0) return;
+
+            event.preventDefault();
+            const stageRect = demoStage.getBoundingClientRect();
+            const left = demoWindow.offsetLeft;
+            const width = demoWindow.offsetWidth;
+            const pointerX = event.clientX - stageRect.left;
+
+            drag = {
+                pointerId: event.pointerId,
+                width,
+                left,
+                grabOffset: pointerX - left,
+                reachedEdge: false,
+                maxEdgeProgress: 0
+            };
+            demoWindowBar.setPointerCapture(event.pointerId);
+            demoStage.classList.add('is-dragging');
+        });
+
+        demoWindowBar.addEventListener('pointermove', event => {
+            if (!drag || drag.pointerId !== event.pointerId) return;
+
+            const stageRect = demoStage.getBoundingClientRect();
+            const stageWidth = demoStage.clientWidth;
+            const pointerX = event.clientX - stageRect.left;
+            let left = pointerX - drag.grabOffset;
+
+            if (!drag.reachedEdge && left + drag.width >= stageWidth) {
+                drag.reachedEdge = true;
+                drag.edgeContactX = pointerX;
+                drag.edgeWidth = drag.width;
+                drag.edgeGrabOffset = pointerX - (stageWidth - drag.width);
+                left = stageWidth - drag.width;
+            } else if (drag.reachedEdge) {
+                if (pointerX >= drag.edgeContactX) {
+                    drag.maxEdgeProgress = Math.max(drag.maxEdgeProgress, pointerX - drag.edgeContactX);
+                    drag.width = Math.max(stageWidth * 0.28, drag.edgeWidth - drag.maxEdgeProgress);
+                    left = stageWidth - drag.width;
+                } else {
+                    left = Math.max(0, Math.min(pointerX - drag.edgeGrabOffset, stageWidth - drag.width));
+                }
+            } else {
+                left = Math.max(0, Math.min(left, stageWidth - drag.width));
+            }
+
+            drag.left = left;
+            demoWindow.style.left = `${left}px`;
+            demoWindow.style.width = `${drag.width}px`;
+        });
+
+        const endDemoDrag = event => {
+            if (!drag || drag.pointerId !== event.pointerId) return;
+            drag = null;
+            demoStage.classList.remove('is-dragging');
+        };
+
+        demoWindowBar.addEventListener('pointerup', endDemoDrag);
+        demoWindowBar.addEventListener('pointercancel', endDemoDrag);
+    </script>
+</body>
+</html>

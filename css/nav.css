@@ -3,8 +3,6 @@
    Imported by all pages for a consistent header.
    ========================================= */
 
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
-
 .site-nav {
     position: fixed;
     top: 0;
@@ -132,6 +130,19 @@
     box-shadow: 0 0 16px rgba(192, 132, 252, 0.15);
 }
 
+/* ── "Downloads" accent ── */
+.site-nav-link.nav-downloads {
+    color: #38bdf8;
+    border-color: rgba(56, 189, 248, 0.25);
+}
+
+.site-nav-link.nav-downloads:hover,
+.site-nav-link.nav-downloads[aria-current="page"] {
+    background: rgba(56, 189, 248, 0.1);
+    border-color: rgba(56, 189, 248, 0.5);
+    color: #7dd3fc;
+    box-shadow: 0 0 16px rgba(56, 189, 248, 0.15);
+}
 
 /* ── Push page body down by nav height ── */
 body {
@@ -141,16 +152,36 @@ body {
 /* ── Mobile: hide labels, keep pills ── */
 @media (max-width: 600px) {
     .site-nav-inner {
+        height: auto;
+        min-height: 60px;
         padding: 0 16px;
         gap: 8px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .site-nav-name {
+        width: 100%;
+        text-align: center;
+    }
+
+    .site-nav-links {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 3px;
     }
 
     .site-nav-link {
-        padding: 5px 11px;
-        font-size: 0.78rem;
+        padding: 4px 7px;
+        font-size: 0.72rem;
     }
 
     .site-nav-name {
         font-size: 0.9rem;
+    }
+
+    body {
+        padding-top: 96px;
     }
 }
