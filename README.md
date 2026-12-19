@@ -20,3 +20,6 @@ To preview the website locally:
 
 ## Window Smusher download page
 The `/downloads/` page explains how to download Window Smusher, copy it from the DMG into Applications, and grant the required Accessibility permission. Its download button serves the universal test DMG from this site's public GitHub Pages files. The current test build is ad-hoc signed and not notarized, so macOS may show a security warning.
+
+## Shared Navigation
+The navigation is rendered from `js/nav.js` so its links and behavior stay consistent across portfolio pages. To use it on a new page, include `css/nav.css` in the page `<head>` and add `<script src="/js/nav.js"></script>` immediately after the opening `<body>` tag. The active page is highlighted automatically.

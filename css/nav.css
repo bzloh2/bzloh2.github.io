@@ -104,6 +104,19 @@
     box-shadow: 0 0 16px rgba(52, 211, 153, 0.15);
 }
 
+.site-nav-link.nav-dev[aria-current="page"] {
+    background: #34d399;
+    border-color: #34d399;
+    color: #172322;
+    font-weight: 700;
+}
+
+.site-nav-link.nav-dev[aria-current="page"]:hover {
+    background: #6ee7b7;
+    border-color: #6ee7b7;
+    color: #172322;
+}
+
 /* ── "Gallery" accent ── */
 .site-nav-link.nav-gallery {
     color: #f472b6;
@@ -115,6 +128,19 @@
     border-color: rgba(244, 114, 182, 0.5);
     color: #f9a8d4;
     box-shadow: 0 0 16px rgba(244, 114, 182, 0.15);
+}
+
+.site-nav-link.nav-gallery[aria-current="page"] {
+    background: #f472b6;
+    border-color: #f472b6;
+    color: #172322;
+    font-weight: 700;
+}
+
+.site-nav-link.nav-gallery[aria-current="page"]:hover {
+    background: #f9a8d4;
+    border-color: #f9a8d4;
+    color: #172322;
 }
 
 /* ── "Social" accent ── */
@@ -144,6 +170,79 @@
     box-shadow: 0 0 16px rgba(56, 189, 248, 0.15);
 }
 
+.site-nav-link.nav-social[aria-current="page"] {
+    background: #c084fc;
+    border-color: #c084fc;
+    color: #172322;
+    font-weight: 700;
+}
+
+.site-nav-link.nav-social[aria-current="page"]:hover {
+    background: #d8b4fe;
+    border-color: #d8b4fe;
+    color: #172322;
+}
+
+/* ── "Downloads" active state ── */
+.site-nav-link.nav-downloads[aria-current="page"] {
+    background: #38bdf8;
+    border-color: #38bdf8;
+    color: #082f49;
+    font-weight: 700;
+}
+
+/* ── "Marketing" accent ── */
+.site-nav-link.nav-marketing {
+    color: #fb923c;
+    border-color: rgba(251, 146, 60, 0.25);
+}
+
+.site-nav-link.nav-marketing:hover {
+    background: rgba(251, 146, 60, 0.1);
+    border-color: rgba(251, 146, 60, 0.5);
+    color: #fdba74;
+    box-shadow: 0 0 16px rgba(251, 146, 60, 0.15);
+}
+
+.site-nav-link.nav-marketing[aria-current="page"] {
+    background: #fb923c;
+    border-color: #fb923c;
+    color: #172322;
+    font-weight: 700;
+}
+
+.site-nav-link.nav-marketing[aria-current="page"]:hover {
+    background: #fdba74;
+    border-color: #fdba74;
+    color: #172322;
+}
+
+/* ── "Videos" accent ── */
+.site-nav-link.nav-videos {
+    color: #f87171;
+    border-color: rgba(248, 113, 113, 0.25);
+}
+
+.site-nav-link.nav-videos:hover {
+    background: rgba(248, 113, 113, 0.1);
+    border-color: rgba(248, 113, 113, 0.5);
+    color: #fca5a5;
+    box-shadow: 0 0 16px rgba(248, 113, 113, 0.15);
+}
+
+.site-nav-link.nav-videos[aria-current="page"] {
+    background: #f87171;
+    border-color: #f87171;
+    color: #172322;
+    font-weight: 700;
+}
+
+.site-nav-link.nav-videos[aria-current="page"]:hover {
+    background: #fca5a5;
+    border-color: #fca5a5;
+    color: #172322;
+}
+
 /* ── Push page body down by nav height ── */
 body {
     padding-top: 60px;
@@ -155,9 +254,9 @@ body {
         height: auto;
         min-height: 60px;
         padding: 0 16px;
-        gap: 8px;
         flex-wrap: wrap;
         justify-content: center;
+        gap: 4px;
     }
 
     .site-nav-name {
@@ -169,12 +268,12 @@ body {
         width: 100%;
         justify-content: center;
         flex-wrap: wrap;
-        gap: 3px;
+        gap: 4px;
     }
 
     .site-nav-link {
         padding: 4px 7px;
-        font-size: 0.72rem;
+        font-size: 0.7rem;
     }
 
     .site-nav-name {
