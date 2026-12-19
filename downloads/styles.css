@@ -68,6 +68,14 @@ a {
     margin-top: 24px;
 }
 
+.download-note {
+    max-width: 520px;
+    margin: 14px auto 0;
+    color: #aab8ca;
+    font-size: 0.82rem;
+    line-height: 1.5;
+}
+
 .download-button {
     display: inline-flex;
     align-items: center;

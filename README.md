@@ -19,4 +19,4 @@ To preview the website locally:
 3. Open `http://localhost:8000` in your browser.
 
 ## Window Smusher download page
-The `/downloads/` page explains how to download Window Smusher, copy it from the DMG into Applications, and grant the required Accessibility permission. Its download button points to the latest `Window-Smusher-macOS-universal.dmg` asset on the app repository's GitHub Releases. Publish that DMG and its SHA-256 checksum there after Developer ID signing and Apple notarization are complete.
+The `/downloads/` page explains how to download Window Smusher, copy it from the DMG into Applications, and grant the required Accessibility permission. Its download button serves the universal test DMG from this site's public GitHub Pages files. The current test build is ad-hoc signed and not notarized, so macOS may show a security warning.
