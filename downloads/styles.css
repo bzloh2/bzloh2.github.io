@@ -76,6 +76,18 @@ a {
     line-height: 1.5;
 }
 
+.support-note {
+    margin: 20px auto 0;
+    color: #aab8ca;
+    font-size: 0.88rem;
+}
+
+.support-note a {
+    color: #7dd3fc;
+    font-weight: 600;
+    text-underline-offset: 3px;
+}
+
 .download-button {
     display: inline-flex;
     align-items: center;
