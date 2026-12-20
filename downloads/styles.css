@@ -76,18 +76,6 @@ a {
     line-height: 1.5;
 }
 
-.support-note {
-    margin: 20px auto 0;
-    color: #aab8ca;
-    font-size: 0.88rem;
-}
-
-.support-note a {
-    color: #7dd3fc;
-    font-weight: 600;
-    text-underline-offset: 3px;
-}
-
 .download-button {
     display: inline-flex;
     align-items: center;
@@ -111,6 +99,15 @@ a {
 .downloads-footer a {
     color: #7dd3fc;
     text-underline-offset: 4px;
+}
+
+.downloads-footer .support-link {
+    color: #8492a5;
+    font-size: 0.78rem;
+}
+
+.downloads-footer .support-link:hover {
+    color: #cbd5e1;
 }
 
 .demo-section {
