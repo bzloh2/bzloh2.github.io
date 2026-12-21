@@ -4,10 +4,8 @@
    ========================================= */
 
 .site-nav {
-    position: fixed;
+    position: sticky;
     top: 0;
-    left: 0;
-    right: 0;
     z-index: 200;
     padding: 0;
     background: #07090e;
@@ -243,44 +241,41 @@
     color: #172322;
 }
 
-/* ── Push page body down by nav height ── */
+/* Keep the header in the document flow as links wrap on smaller screens. */
 body {
-    padding-top: 60px;
+    margin: 0;
 }
 
-/* ── Mobile: hide labels, keep pills ── */
-@media (max-width: 600px) {
+@media (max-width: 900px) {
     .site-nav-inner {
         height: auto;
         min-height: 60px;
-        padding: 0 16px;
+        padding: 8px 16px;
         flex-wrap: wrap;
         justify-content: center;
-        gap: 4px;
-    }
-
-    .site-nav-name {
-        width: 100%;
-        text-align: center;
+        gap: 6px 12px;
     }
 
     .site-nav-links {
-        width: 100%;
         justify-content: center;
         flex-wrap: wrap;
         gap: 4px;
     }
 
     .site-nav-link {
-        padding: 4px 7px;
-        font-size: 0.7rem;
+        padding: 4px 9px;
+        font-size: 0.75rem;
     }
+}
 
+@media (max-width: 600px) {
     .site-nav-name {
+        width: 100%;
+        text-align: center;
         font-size: 0.9rem;
     }
 
-    body {
-        padding-top: 96px;
+    .site-nav-links {
+        width: 100%;
     }
 }

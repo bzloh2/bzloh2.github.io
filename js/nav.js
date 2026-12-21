@@ -2,6 +2,7 @@
     const nav = document.createElement('nav');
     nav.className = 'site-nav';
     nav.id = 'site-nav';
+    nav.setAttribute('aria-label', 'Main navigation');
     nav.innerHTML = `
         <div class="site-nav-inner">
             <a href="/" class="site-nav-name">Brian Loh</a>
@@ -10,9 +11,9 @@
                 <a href="/" class="site-nav-link nav-dev">💻 Developer</a>
                 <a href="/socialmedia/" class="site-nav-link nav-social">🎥 Social</a>
                 <a href="/gallery/" class="site-nav-link nav-gallery">📸 Gallery</a>
-                <a href="/downloads/" class="site-nav-link nav-downloads">⬇ Downloads</a>
                 <a href="/videos/" class="site-nav-link nav-videos">▶️ Videos</a>
                 <a href="/marketing/" class="site-nav-link nav-marketing">📈 Marketing</a>
+                <a href="/downloads/" class="site-nav-link nav-downloads">⬇ Downloads</a>
             </div>
         </div>
     `;

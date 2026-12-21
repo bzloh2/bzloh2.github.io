@@ -23,3 +23,5 @@ The `/downloads/` page explains how to download Window Smusher, copy it from the
 
 ## Shared Navigation
 The navigation is rendered from `js/nav.js` so its links and behavior stay consistent across portfolio pages. To use it on a new page, include `css/nav.css` in the page `<head>` and add `<script src="/js/nav.js"></script>` immediately after the opening `<body>` tag. The active page is highlighted automatically.
+
+Downloads stays last in the shared navigation. Run `node --test tests/navigation.test.cjs` to check link order, active states, and shared navigation on every portfolio page. The Pages deployment runs this check automatically.
