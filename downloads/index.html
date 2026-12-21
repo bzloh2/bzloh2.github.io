@@ -13,11 +13,11 @@
         <div class="site-nav-inner">
             <a href="/" class="site-nav-name">Brian Loh</a>
             <div class="site-nav-links">
-                <a href="mailto:bloh0408@gmail.com" class="site-nav-link nav-email">📧 Email Me</a>
-                <a href="/" class="site-nav-link nav-dev">💻 Developer</a>
-                <a href="/socialmedia/" class="site-nav-link nav-social">🎥 Social</a>
-                <a href="/gallery/" class="site-nav-link nav-gallery">📸 Gallery</a>
-                <a href="/downloads/" class="site-nav-link nav-downloads" aria-current="page">⬇ Downloads</a>
+                <a href="mailto:bloh0408@gmail.com" class="site-nav-link nav-email"><span class="nav-icon" aria-hidden="true">📧</span> Email Me</a>
+                <a href="/" class="site-nav-link nav-dev"><span class="nav-icon" aria-hidden="true">💻</span> Developer</a>
+                <a href="/socialmedia/" class="site-nav-link nav-social"><span class="nav-icon" aria-hidden="true">🎥</span> Social</a>
+                <a href="/gallery/" class="site-nav-link nav-gallery"><span class="nav-icon" aria-hidden="true">📸</span> Gallery</a>
+                <a href="/downloads/" class="site-nav-link nav-downloads" aria-current="page"><span class="nav-icon" aria-hidden="true">⬇</span> Downloads</a>
             </div>
         </div>
     </nav>
@@ -45,9 +45,8 @@
                 </div>
                 <div class="demo-stage is-playing" id="window-smush-demo" role="group" aria-label="Window resize demo">
                     <span class="demo-screen-label">Dragging to the right edge</span>
-                    <button class="demo-reset" type="button" aria-label="Reset demo" title="Reset demo">↻</button>
                     <div class="demo-window">
-                        <div class="demo-window-bar" aria-label="Window title bar">
+                        <div class="demo-window-bar" tabindex="-1" aria-label="Window title bar">
                             <span class="demo-window-dot"></span>
                             <span class="demo-window-dot"></span>
                             <span class="demo-window-dot"></span>
@@ -60,6 +59,7 @@
                     <span class="demo-pointer" aria-hidden="true"></span>
                     <span class="demo-edge-label">screen edge</span>
                     <button class="demo-try" type="button">Try it yourself</button>
+                    <button class="demo-retry" type="button" aria-label="Restart trial" title="Restart trial" hidden>↻</button>
                 </div>
             </div>
         </section>
@@ -69,10 +69,10 @@
                 <h2 id="install-title">Install Window Smusher</h2>
             </div>
 
-            <div class="steps-grid">
-                <article class="step-card">
+            <ol class="steps-grid">
+                <li class="step-card">
+                    <header class="step-header"><span class="step-number" aria-hidden="true">1</span><h3>Download</h3></header>
                     <div class="step-visual download-visual" role="img" aria-label="Illustration of step 1: downloading the Window Smusher disk image">
-                        <span class="step-number" aria-hidden="true">1</span>
                         <div class="mock-browser">
                             <div class="mock-browser-bar"><i></i><i></i><i></i><span>Download</span></div>
                             <div class="mock-download">
@@ -82,14 +82,11 @@
                             </div>
                         </div>
                     </div>
-                    <div class="step-copy">
-                        <h3>Download</h3>
-                    </div>
-                </article>
+                </li>
 
-                <article class="step-card">
+                <li class="step-card">
+                    <header class="step-header"><span class="step-number" aria-hidden="true">2</span><h3>Move to Applications</h3></header>
                     <div class="step-visual finder-visual" role="img" aria-label="Illustration of step 2: moving Window Smusher to Applications">
-                        <span class="step-number" aria-hidden="true">2</span>
                         <div class="mock-finder">
                             <div class="mock-window-bar"><i></i><i></i><i></i><span>Window Smusher</span></div>
                             <div class="mock-finder-content">
@@ -105,14 +102,11 @@
                             </div>
                         </div>
                     </div>
-                    <div class="step-copy">
-                        <h3>Move to Applications</h3>
-                    </div>
-                </article>
+                </li>
 
-                <article class="step-card">
+                <li class="step-card">
+                    <header class="step-header"><span class="step-number" aria-hidden="true">3</span><h3>Allow Accessibility</h3></header>
                     <div class="step-visual settings-visual" role="img" aria-label="Illustration of step 3: allowing Window Smusher Accessibility access">
-                        <span class="step-number" aria-hidden="true">3</span>
                         <div class="mock-settings">
                             <div class="settings-title">Privacy &amp; Security</div>
                             <div class="settings-row"><span>Location Services</span></div>
@@ -125,14 +119,8 @@
                             </div>
                         </div>
                     </div>
-                    <div class="step-copy">
-                        <div class="step-copy-text">
-                            <h3>Allow Accessibility</h3>
-                            <p class="step-note">Accessibility access is used only to detect your drag and resize windows. Window Smusher does not collect or send your personal data.</p>
-                        </div>
-                    </div>
-                </article>
-            </div>
+                </li>
+            </ol>
         </section>
 
     </main>

@@ -7,35 +7,85 @@ const demoStage = document.getElementById('window-smush-demo');
 const demoWindow = demoStage.querySelector('.demo-window');
 const demoWindowBar = demoStage.querySelector('.demo-window-bar');
 const demoTry = demoStage.querySelector('.demo-try');
-const demoReset = demoStage.querySelector('.demo-reset');
 const demoLabel = demoStage.querySelector('.demo-screen-label');
+const demoRetry = demoStage.querySelector('.demo-retry');
 let drag = null;
+let idleTimer = null;
+let promptTimer = null;
+let transitionTimer = null;
+let completed = false;
 
-const resetDemo = () => {
-    if (drag && demoWindowBar.hasPointerCapture(drag.pointerId)) {
-        demoWindowBar.releasePointerCapture(drag.pointerId);
-    }
-    drag = null;
-    demoStage.classList.remove('is-interactive', 'is-dragging', 'is-playing');
-    demoWindow.style.removeProperty('left');
-    demoWindow.style.removeProperty('width');
-    demoLabel.textContent = 'Dragging to the right edge';
-    demoTry.hidden = false;
-    void demoStage.offsetWidth;
-    demoStage.classList.add('is-playing');
+const clearIdlePrompt = (keepPrompt = false) => {
+    window.clearTimeout(idleTimer);
+    window.clearTimeout(promptTimer);
+    window.clearTimeout(transitionTimer);
+    idleTimer = null;
+    promptTimer = null;
+    transitionTimer = null;
+    if (!keepPrompt) demoRetry.hidden = true;
+    demoStage.classList.remove('is-returning');
 };
 
-demoTry.addEventListener('click', () => {
-    demoStage.classList.remove('is-playing');
+const returnToAnimation = () => {
+    clearIdlePrompt(true);
+    demoStage.classList.add('is-returning');
+    transitionTimer = window.setTimeout(resetDemo, 260);
+};
+
+const scheduleIdlePrompt = () => {
+    clearIdlePrompt();
+    if (!demoStage.classList.contains('is-interactive') || drag) return;
+
+    if (completed) {
+        promptTimer = window.setTimeout(() => {
+            demoRetry.hidden = false;
+            promptTimer = null;
+        }, 1000);
+    }
+    idleTimer = window.setTimeout(returnToAnimation, 2500);
+};
+
+const startTrial = () => {
+    clearIdlePrompt();
+    completed = false;
+    demoStage.classList.remove('is-playing', 'is-dragging');
     demoStage.classList.add('is-interactive');
     demoWindow.style.left = '8%';
     demoWindow.style.width = '70%';
     demoLabel.textContent = 'Drag the title bar to the right edge';
     demoTry.hidden = true;
-    demoTry.blur();
+    demoWindowBar.tabIndex = 0;
+    demoWindowBar.focus({ preventScroll: true });
+    scheduleIdlePrompt();
+};
+
+const resetDemo = () => {
+    clearIdlePrompt();
+    if (drag && demoWindowBar.hasPointerCapture(drag.pointerId)) {
+        demoWindowBar.releasePointerCapture(drag.pointerId);
+    }
+    drag = null;
+    completed = false;
+    demoStage.classList.remove('is-interactive', 'is-dragging', 'is-playing');
+    demoWindow.style.removeProperty('left');
+    demoWindow.style.removeProperty('width');
+    demoLabel.textContent = 'Dragging to the right edge';
+    demoTry.hidden = false;
+    demoWindowBar.tabIndex = -1;
+    void demoStage.offsetWidth;
+    demoStage.classList.add('is-playing');
+};
+
+demoTry.addEventListener('click', () => {
+    startTrial();
 });
 
-demoReset.addEventListener('click', resetDemo);
+demoRetry.addEventListener('click', () => {
+    clearIdlePrompt(true);
+    demoStage.classList.add('is-returning');
+    transitionTimer = window.setTimeout(startTrial, 260);
+});
+
 
 window.addEventListener('scroll', () => {
     if (!demoStage.classList.contains('is-interactive')) return;
@@ -49,6 +99,7 @@ window.addEventListener('scroll', () => {
 demoWindowBar.addEventListener('pointerdown', event => {
     if (!demoStage.classList.contains('is-interactive') || event.button !== 0) return;
 
+    clearIdlePrompt();
     event.preventDefault();
     const stageRect = demoStage.getBoundingClientRect();
     const left = demoWindow.offsetLeft;
@@ -84,6 +135,9 @@ demoWindowBar.addEventListener('pointermove', event => {
         if (pointerX >= drag.edgeContactX) {
             drag.maxEdgeProgress = Math.max(drag.maxEdgeProgress, pointerX - drag.edgeContactX);
             drag.width = Math.max(stageWidth * 0.28, drag.edgeWidth - drag.maxEdgeProgress);
+            if (drag.edgeWidth - drag.width >= Math.min(12, stageWidth * 0.03)) {
+                completed = true;
+            }
             left = stageWidth - drag.width;
         } else {
             left = Math.max(0, Math.min(pointerX - drag.edgeGrabOffset, stageWidth - drag.width));
@@ -100,7 +154,29 @@ const endDemoDrag = event => {
     if (!drag || drag.pointerId !== event.pointerId) return;
     drag = null;
     demoStage.classList.remove('is-dragging');
+    scheduleIdlePrompt();
 };
 
 demoWindowBar.addEventListener('pointerup', endDemoDrag);
 demoWindowBar.addEventListener('pointercancel', endDemoDrag);
+
+demoWindowBar.addEventListener('keydown', event => {
+    if (!demoStage.classList.contains('is-interactive') ||
+        !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+
+    event.preventDefault();
+    clearIdlePrompt();
+    const stageWidth = demoStage.clientWidth;
+    const left = demoWindow.offsetLeft;
+    const width = demoWindow.offsetWidth;
+    const delta = event.key === 'ArrowRight' ? 12 : -12;
+    const nextLeft = Math.max(0, Math.min(left + delta, stageWidth - width));
+    const shrink = delta > 0 ? Math.max(0, left + width + delta - stageWidth) : 0;
+    const nextWidth = Math.max(stageWidth * 0.28, width - shrink);
+    if (nextWidth < stageWidth * 0.7 - Math.min(12, stageWidth * 0.03)) {
+        completed = true;
+    }
+    demoWindow.style.left = `${shrink > 0 ? stageWidth - nextWidth : nextLeft}px`;
+    demoWindow.style.width = `${nextWidth}px`;
+    scheduleIdlePrompt();
+});

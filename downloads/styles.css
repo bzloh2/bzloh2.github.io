@@ -169,37 +169,6 @@ a {
     font-size: 0.72rem;
 }
 
-.demo-reset {
-    position: absolute;
-    z-index: 6;
-    top: 8px;
-    right: 10px;
-    display: grid;
-    width: 30px;
-    height: 30px;
-    place-items: center;
-    padding: 0;
-    border: 1px solid rgba(203, 213, 225, 0.3);
-    border-radius: 50%;
-    background: rgba(15, 23, 42, 0.8);
-    color: #e2e8f0;
-    font: inherit;
-    font-size: 1.15rem;
-    line-height: 1;
-    cursor: pointer;
-}
-
-.demo-reset:hover,
-.demo-reset:focus-visible {
-    border-color: #60a5fa;
-    background: #1e3a8a;
-}
-
-.demo-reset:focus-visible {
-    outline: 2px solid #93c5fd;
-    outline-offset: 2px;
-}
-
 .demo-screen-label {
     top: 3%;
     left: 4%;
@@ -235,6 +204,11 @@ a {
     cursor: grab;
     touch-action: none;
     user-select: none;
+}
+
+.demo-stage.is-interactive .demo-window-bar:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: -3px;
 }
 
 .demo-stage.is-dragging .demo-window-bar {
@@ -312,6 +286,13 @@ a {
     display: none;
 }
 
+.demo-stage.is-returning .demo-window,
+.demo-stage.is-returning .demo-retry {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 250ms ease;
+}
+
 .demo-try {
     position: absolute;
     z-index: 4;
@@ -348,13 +329,59 @@ a {
     outline-offset: 3px;
 }
 
+.demo-retry[hidden] {
+    display: none;
+}
+
+.demo-retry {
+    position: absolute;
+    z-index: 5;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    width: 48px;
+    height: 48px;
+    place-items: center;
+    padding: 0;
+    transform: translate(-50%, -50%);
+    border: 1px solid #60a5fa;
+    border-radius: 50%;
+    background: #2563eb;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    color: white;
+    font: inherit;
+    font-size: 1.8rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.demo-retry:not([hidden]) {
+    animation: retry-appear 180ms ease;
+}
+
+.demo-retry:hover {
+    background: #1d4ed8;
+}
+
+.demo-retry:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
+}
+
+@keyframes retry-appear {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
 @keyframes demo-smush {
-    0%, 2% {
+    0% {
         left: 8%;
         width: 70%;
         opacity: 0;
     }
-    3.333% {
+    8% {
+        left: 8%;
+        width: 70%;
         opacity: 1;
     }
     26.667% {
@@ -372,19 +399,20 @@ a {
         width: 51%;
         opacity: 0;
     }
-    66.667%, 100% {
+    66.667% {
         left: 8%;
         width: 70%;
         opacity: 0;
     }
+    70%, 100% {
+        left: 8%;
+        width: 70%;
+        opacity: 1;
+    }
 }
 
 @keyframes demo-pointer {
-    0%, 2% {
-        left: 58%;
-        opacity: 0;
-    }
-    3.333% {
+    0% {
         left: 58%;
         opacity: 1;
     }
@@ -423,26 +451,61 @@ a {
 .steps-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px;
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }
 
 .step-card {
     display: flex;
     flex-direction: column;
+    min-width: 0;
     overflow: hidden;
-    border: 1px solid rgba(148, 163, 184, 0.16);
+    border: 1px solid rgba(148, 163, 184, 0.2);
     border-radius: 18px;
-    background: linear-gradient(155deg, rgba(20, 29, 45, 0.96), rgba(11, 16, 27, 0.96));
+    background: linear-gradient(155deg, #141d2d, #0b101b);
     box-shadow: 0 18px 48px rgba(0, 0, 0, 0.18);
+}
+
+.step-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 78px;
+    padding: 18px 20px;
+}
+
+.step-number {
+    display: grid;
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border: 1px solid rgba(147, 197, 253, 0.55);
+    border-radius: 50%;
+    background: #1d4ed8;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.step-header h3 {
+    margin: 0;
+    color: #f8fafc;
+    font-size: clamp(1.1rem, 2vw, 1.35rem);
+    line-height: 1.2;
+    letter-spacing: -0.025em;
 }
 
 .step-visual {
     position: relative;
     display: grid;
-    flex: 1;
-    min-height: 218px;
+    min-height: 244px;
     place-items: center;
-    padding: 24px;
+    padding: 18px;
+    border-block: 1px solid rgba(148, 163, 184, 0.12);
     background:
         radial-gradient(circle at 50% 50%, rgba(34, 211, 238, 0.1), transparent 68%),
         #0c1220;
@@ -663,52 +726,6 @@ a {
     content: "";
 }
 
-.step-copy {
-    display: flex;
-    align-items: center;
-    min-height: 88px;
-    padding: 20px 22px;
-}
-
-.step-number {
-    position: absolute;
-    z-index: 1;
-    top: 12px;
-    left: 12px;
-    display: grid;
-    width: 32px;
-    height: 32px;
-    place-items: center;
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    border-radius: 50%;
-    background: #2563eb;
-    color: #fff;
-    font-size: 0.95rem;
-    font-weight: 700;
-    line-height: 1;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-}
-
-.step-copy h3 {
-    margin: 0;
-    color: #f8fafc;
-    font-size: 1.3rem;
-    line-height: 1.2;
-}
-
-.step-copy-text {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-}
-
-.step-note {
-    margin: 0;
-    color: #aab8ca;
-    font-size: 0.78rem;
-    line-height: 1.45;
-}
-
 .downloads-footer {
     display: flex;
     justify-content: space-between;
@@ -732,22 +749,31 @@ a {
         max-width: 540px;
         margin: 0 auto;
     }
-
-    .step-card {
-        display: grid;
-        grid-template-columns: minmax(210px, 0.8fr) 1.2fr;
-        align-items: stretch;
-    }
-
-    .step-visual {
-        min-height: 210px;
-        padding: 15px;
-    }
 }
 
 @media (max-width: 600px) {
     body {
-        padding-top: 96px;
+        padding-top: 76px;
+    }
+
+    .site-nav-inner {
+        min-height: 0;
+        padding: 6px 8px;
+        gap: 4px;
+    }
+
+    .site-nav-links {
+        flex-wrap: nowrap;
+        gap: 3px;
+    }
+
+    .site-nav-link {
+        padding: 4px 7px;
+        font-size: 0.75rem;
+    }
+
+    .nav-icon {
+        display: none;
     }
 
     .download-hero {
@@ -766,17 +792,14 @@ a {
         padding: 44px 18px 56px;
     }
 
-    .step-card {
-        grid-template-columns: 1fr;
-    }
-
     .step-visual {
-        min-height: 195px;
-        padding-top: 48px;
+        min-height: 220px;
+        padding: 14px;
     }
 
-    .step-copy {
-        padding: 18px 20px 22px;
+    .step-header {
+        min-height: 68px;
+        padding: 14px 16px;
     }
 
     .downloads-footer {
@@ -794,8 +817,14 @@ a {
         display: none;
     }
 
-    .demo-try {
+    .demo-try,
+    .demo-stage.is-returning .demo-window,
+    .demo-stage.is-returning .demo-retry {
         transition: none;
+    }
+
+    .demo-retry:not([hidden]) {
+        animation: none;
     }
 }
 
