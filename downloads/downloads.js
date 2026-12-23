@@ -1,15 +1,3 @@
-// Prefer the latest signed GitHub release once one has been published.
-fetch('https://api.github.com/repos/bzloh2/Window-Smusher/releases/latest')
-    .then(response => response.ok ? response.json() : null)
-    .then(release => {
-        const asset = release?.assets?.find(item => item.name === 'Window-Smusher-macOS-universal.dmg');
-        if (!asset) return;
-        document.querySelector('.download-button').href =
-            'https://github.com/bzloh2/Window-Smusher/releases/latest/download/Window-Smusher-macOS-universal.dmg';
-        document.querySelector('.download-note').textContent = 'Requires macOS 13 or later.';
-    })
-    .catch(() => {});
-
 const siteNav = document.getElementById('site-nav');
 window.addEventListener('scroll', () => {
     siteNav.classList.toggle('scrolled', window.scrollY > 10);
