@@ -159,7 +159,7 @@ form {
   background: white;
   border: 1px solid #d9d7cf;
   border-radius: 22px;
-  padding: 21px 17px 14px;
+  padding: 16px 15px 12px;
   box-shadow:
     0 8px 24px #4938180c,
     0 2px 5px #49381809;
@@ -175,7 +175,7 @@ input {
   color: inherit;
 }
 .tools {
-  margin-top: 32px;
+  margin-top: 16px;
   padding-left: 5px;
   font-size: 13px;
   color: #706f67;
@@ -322,91 +322,6 @@ h1 {
     font-size: 42px;
   }
 }
-@media (max-width: 660px) {
-  aside {
-    width: 115px;
-    padding: 18px 5px;
-  }
-  main {
-    margin-left: 115px;
-  }
-  aside a,
-  aside button,
-  aside small,
-  footer {
-    font-size: 11px;
-    padding: 9px 2px;
-    gap: 3px;
-  }
-  aside small {
-    margin: 12px 0 0;
-  }
-  aside svg,
-  .brand b,
-  footer img {
-    display: none;
-  }
-  aside .brand {
-    font-size: 16px;
-    padding: 6px 2px 16px;
-  }
-  aside:not([hidden]) + main h1 {
-    font-size: clamp(26px, 7vw, 38px);
-    letter-spacing: -1px;
-  }
-  aside:not([hidden]) + main #home {
-    padding: 10px 0 54px;
-  }
-  aside:not([hidden]) + main header {
-    font-size: 12px;
-    gap: 4px;
-    padding: 0 4px;
-  }
-  aside:not([hidden]) + main form {
-    padding: 14px 8px;
-  }
-  aside:not([hidden]) + main input {
-    font-size: 16px;
-  }
-  aside:not([hidden]) + main .tools {
-    gap: 4px;
-    font-size: 11px;
-  }
-  aside:not([hidden]) + main .tools span {
-    display: none;
-  }
-  main {
-    overflow-wrap: anywhere;
-  }
-}
-@media (max-width: 660px) {
-  nav {
-    display: none;
-  }
-  h1 {
-    font-size: 39px;
-  }
-  #home {
-    padding-inline: 5vw;
-  }
-  .choices {
-    gap: 6px;
-  }
-  .choices :is(button, a) {
-    font-size: 12px;
-    padding: 8px;
-  }
-  .tools small {
-    display: none;
-  }
-  .skills-grid {
-    display: block;
-  }
-  .job-header,
-  .edu-header {
-    display: block;
-  }
-}
 #home {
   position: relative;
 }
@@ -476,20 +391,75 @@ input::placeholder {
 .contact-choices {
   margin-top: 10px;
 }
-@media (max-width: 660px) {
-  .choices {
-    flex-wrap: nowrap;
-    gap: 4px;
-  }
-  .choices :is(button, a) {
-    padding: 8px 5px;
-    min-width: 0;
-  }
-  .choices button {
-    flex: 1;
-    max-width: 118px;
-  }
-}
 header nav a[aria-current] {
   font-weight: 700;
+}
+
+.choices :is(button, a) {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.25;
+}
+#close-menu { display: none; }
+@media (max-width: 660px) {
+  main { margin-left: 0; overflow-wrap: anywhere; }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    height: 56px;
+    background: #fffefa;
+    border-bottom: 1px solid #eeede6;
+  }
+  nav { display: none; }
+  #shade:not([hidden]) {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    background: #18171355;
+  }
+  aside {
+    width: min(290px, 86vw);
+    padding: 18px 14px;
+    z-index: 3;
+    overscroll-behavior: contain;
+  }
+  body:has(main[inert]) { overflow: hidden; }
+  aside a, aside button { min-height: 44px; flex-shrink: 0; }
+  #menu, #close-menu { width: 44px; height: 44px; font-size: 21px; }
+  #close-menu {
+    display: grid;
+    place-content: center;
+    position: absolute;
+    right: 12px;
+    top: 12px;
+    font-size: 26px;
+    background: transparent;
+  }
+  #home { min-height: calc(100svh - 56px); padding: 26px 0 72px; }
+  .bot { width: 78px; height: 56px; }
+  h1 { font-size: clamp(32px, 9vw, 41px); letter-spacing: -1.5px; margin: 16px auto 10px; }
+  form { display: flex; align-items: center; padding: 7px 8px 7px 13px; margin: 24px auto 14px; }
+  input { font-size: 16px; min-width: 0; }
+  .tools { margin: 0; padding: 0; font-size: 0; gap: 0; }
+  .tools span { display: none; }
+  .send { width: 44px; height: 44px; }
+  .choices { flex-wrap: nowrap; gap: 6px; }
+  .choices :is(button, a) { min-height: 44px; padding: 6px 9px; font-size: 13px; }
+  .choices button { min-width: 0; text-wrap: balance; }
+  .contact-choices { margin-top: 8px; }
+  .contact-choices a { padding-inline: 18px; }
+  #reply { font-size: 20px; line-height: 1.45; }
+  #query { margin-bottom: 22px; }
+  #result, #resume, section { scroll-margin-top: 66px; }
+  #result, #resume { padding-top: 22px; }
+  .skills-grid, .job-header, .edu-header { display: block; }
+  .reply-links { gap: 4px 16px; }
+  .reply-links a:not([hidden]) { display: flex; align-items: center; min-height: 44px; }
+  #again { min-height: 44px; }
+}
+@media (max-width: 660px) and (prefers-reduced-motion: no-preference) {
+  aside:not([hidden]) { animation: slide-in 180ms ease-out; }
+  @keyframes slide-in { from { transform: translateX(-100%); } }
 }

@@ -220,9 +220,37 @@ $("#lucky").onclick = () => {
   ask(previousQuestion);
 };
 const toggle = $("#menu");
-toggle.onclick = () => {
-  side.hidden = !side.hidden;
-  toggle.setAttribute("aria-expanded", String(!side.hidden));
-  toggle.title = side.hidden ? "Show sidebar" : "Hide sidebar";
+const mobile = matchMedia("(max-width: 660px)");
+const shade = $("#shade");
+const closeMenu = $("#close-menu");
+let desktopOpen = true;
+
+function setSidebar(open) {
+  if (!mobile.matches) desktopOpen = open;
+  side.hidden = !open;
+  shade.hidden = !mobile.matches || !open;
+  $("main").inert = !shade.hidden;
+  toggle.setAttribute("aria-expanded", String(open));
+  toggle.title = open ? "Hide sidebar" : "Show sidebar";
   toggle.setAttribute("aria-label", toggle.title);
-};
+  if (!shade.hidden) closeMenu.focus({ preventScroll: true });
+}
+
+function dismissMenu() {
+  setSidebar(false);
+  toggle.focus({ preventScroll: true });
+}
+
+toggle.onclick = () => setSidebar(side.hidden);
+shade.onclick = closeMenu.onclick = dismissMenu;
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !shade.hidden) dismissMenu();
+});
+side.addEventListener("click", (event) => {
+  if (mobile.matches && event.target.closest("a, button") && !side.hidden) setSidebar(false);
+}, true);
+function syncSidebar() {
+  setSidebar(!mobile.matches && desktopOpen);
+}
+mobile.addEventListener("change", syncSidebar);
+syncSidebar();

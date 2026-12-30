@@ -9,7 +9,9 @@
   </head>
   <body>
     <script src="/js/nav.js"></script>
-    <aside id="sidebar">
+    <div id="shade" hidden></div>
+    <aside id="sidebar" aria-label="Portfolio navigation">
+      <button id="close-menu" aria-label="Close sidebar">×</button>
       <a class="brand" href="/"><b>&gt;_</b> Brian Loh</a
       ><button onclick="reset()" data-i="M14 5L19 10M4 20L9 19L21 7L17 3L5 15ZM10 4H3V21H20V14">
         New chat
