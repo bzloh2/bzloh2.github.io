@@ -11,7 +11,6 @@
 
 body {
     margin: 0;
-    padding-top: 60px;
     background:
         radial-gradient(ellipse at 18% 0%, rgba(14, 116, 144, 0.18), transparent 38rem),
         #080b12;
@@ -752,30 +751,6 @@ a {
 }
 
 @media (max-width: 600px) {
-    body {
-        padding-top: 76px;
-    }
-
-    .site-nav-inner {
-        min-height: 0;
-        padding: 6px 8px;
-        gap: 4px;
-    }
-
-    .site-nav-links {
-        flex-wrap: nowrap;
-        gap: 3px;
-    }
-
-    .site-nav-link {
-        padding: 4px 7px;
-        font-size: 0.75rem;
-    }
-
-    .nav-icon {
-        display: none;
-    }
-
     .download-hero {
         padding: 65px 20px 52px;
     }

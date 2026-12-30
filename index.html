@@ -1,174 +1,304 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Brian Loh - Growth Software Engineer</title>
-    <link rel="stylesheet" href="css/nav.css">
-    <link rel="stylesheet" href="css/styles.css">
-</head>
-<body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Brian Loh · Portfolio</title>
+    <link rel="stylesheet" href="/css/nav.css" />
+    <link rel="stylesheet" href="/css/home.css" />
+  </head>
+  <body>
     <script src="/js/nav.js"></script>
-
-    <section id="hero" class="hero">
-        <div class="container">
-            <h1>Brian Loh</h1>
-            <p class="title">Growth Software Engineer at Meta</p>
-            <p class="location">📍 New York City, NY</p>
+    <aside id="sidebar">
+      <a class="brand" href="/"><b>&gt;_</b> Brian Loh</a
+      ><button onclick="reset()" data-i="M14 5L19 10M4 20L9 19L21 7L17 3L5 15ZM10 4H3V21H20V14">
+        New chat
+      </button>
+      <small>Resume</small>
+      <div id="topics"></div>
+      <a href="https://www.linkedin.com/in/bzloh/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a
+      ><a href="mailto:brianzloh@gmail.com">Email ↗</a><small>Portfolio</small>
+      <div id="links"></div>
+      <footer>
+        <img src="/marketing/assets/IMG_2581.jpg" alt="" />
+        <div>Brian Loh<small>New York City, NY</small></div>
+      </footer>
+    </aside>
+    <main>
+      <header>
+        <button
+          id="menu"
+          aria-controls="sidebar"
+          aria-expanded="true"
+          aria-label="Hide sidebar"
+          title="Hide sidebar"
+        >
+          ☰</button
+        >Brian Loh <span>/</span> Developer
+      </header>
+      <article id="home">
+        <div>
+          <svg class="bot" viewBox="0 0 47 34" shape-rendering="crispEdges" aria-hidden="true">
+            <path
+              fill="#da5728"
+              d="M22 2h4v4h-4zM23 6h2v4h-2zM8 10h30v3h3v6h4v7h-4v-3h-3v5h-5v4h-5v-4H17v4h-5v-4H8v-5H5v3H2v-7h4v-6h2z"
+            />
+            <path fill="#fff1da" d="M11 14h25v10H11z" />
+            <path fill="#26251e" d="M16 16h3v6h-3zM28 16h3v6h-3zM22 21h3v2h-3z" />
+            <path fill="#ed8646" d="M39 1h2v3h3v2h-3v3h-2V6h-3V4h3z" />
+          </svg>
+          <h1>What would you like to know <em>about Brian?</em></h1>
+          <p>I’m a software engineer in New York City.</p>
+          <form>
+            <input aria-label="Ask about Brian" maxlength="300" placeholder="Show me the resume" />
+            <div class="tools">
+              <span style="color: #ca5021; font: bold 17px monospace">&gt;_</span> Brian’s portfolio
+              <button class="send" aria-label="Send">↑</button>
+            </div>
+          </form>
+          <div class="choices">
+            <button data-q="Why should I hire Brian?">Why hire Brian?</button
+            ><button data-q="Tell me a fun fact">Fun fact</button><button id="lucky">Feeling lucky?</button>
+          </div>
+          <div class="choices contact-choices">
+            <a href="https://www.linkedin.com/in/bzloh/" target="_blank" rel="noopener noreferrer"
+              >LinkedIn ↗</a
+            ><a href="mailto:brianzloh@gmail.com">Email ↗</a>
+          </div>
+          <a class="down" href="#resume">Scroll for my resume ↓</a>
         </div>
-    </section>
-
-    <section id="about" class="about">
-        <div class="container">
+      </article>
+      <article hidden id="result">
+        <div id="query"></div>
+        <small>BRIAN LOH &nbsp; / &nbsp; PORTFOLIO</small>
+        <div id="reply"></div>
+        <div class="reply-links">
+          <a id="more"></a
+          ><a
+            id="linkedin"
+            hidden
+            href="https://www.linkedin.com/in/bzloh/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >LinkedIn ↗</a
+          ><a id="meeting" hidden href="mailto:brianzloh@gmail.com?subject=Schedule%20a%20Meeting"
+            >Schedule a meeting ↗</a
+          ><a href="mailto:brianzloh@gmail.com">Email me ↗</a>
+        </div>
+        <button id="again" onclick="reset()">↖ Ask another question</button>
+      </article>
+      <article id="resume">
+        <small>Resume</small>
+        <section id="about" class="about">
+          <div class="container">
             <h2>About Me</h2>
             <p>
-                I'm a Growth Software Engineer at Meta with 6+ years of experience building scalable web and mobile applications.
-                I specialize in full-stack development, AWS infrastructure, and optimizing user experiences for millions of daily active users.
+              I'm a full-stack and growth software engineer with experience at Meta, Capital One, and Epic
+              Systems. I build web and mobile products, cloud infrastructure, and experiments that improve
+              user experiences at scale.
             </p>
-            <p style="margin-top: 1.5rem;">
-                I spearhead the development of the Android mobile login experience for the Instagram for TV app, 
-                execute large-scale A/B tests on core growth features to drive user acquisition and retention, and analyze complex telemetry data 
-                to identify growth opportunities. With a CS degree from the University of Illinois at Urbana-Champaign, I'm passionate about solving 
-                complex full-stack problems and building products that matter.
+            <p style="margin-top: 1.5rem">
+              At Meta, I led account recovery experiments, owned the multi-account recovery roadmap, and
+              developed Android QR login for Instagram for TV. I also built an agentic AI workflow to review
+              pull request test plans. I earned my computer science degree at the University of Illinois at
+              Urbana-Champaign.
             </p>
-        </div>
-    </section>
+          </div>
+        </section>
 
-    <section id="experience" class="experience">
-        <div class="container">
+        <section id="experience" class="experience">
+          <div class="container">
             <h2>Experience</h2>
             <div class="experience-list">
-                <div class="job">
-                    <div class="job-header">
-                        <h3>Meta</h3>
-                        <span class="date">Feb 2024 – Present</span>
-                    </div>
-                    <p class="role">Growth Software Engineer</p>
-                    <p class="location">New York City, NY</p>
-                    <ul>
-                        <li>Spearheaded the development and optimization of the Android mobile login experience for the Instagram for TV app, streamlining cross-device authentication and reducing user drop-off</li>
-                        <li>Execute large-scale A/B tests on core growth features to drive user acquisition and retention, impacting millions of daily active users across the Meta ecosystem</li>
-                        <li>Optimize full-stack performance and UI/UX flows using React and Hack (PHP) to ensure a frictionless onboarding funnel for emerging platforms</li>
-                        <li>Analyze complex telemetry data to identify growth opportunities, collaborating with Product and Design teams to refine the cross-platform mobile-to-TV integration</li>
-                    </ul>
+              <div class="job">
+                <div class="job-header">
+                  <h3>Meta</h3>
+                  <span class="date">Feb 2024 – Aug 2026</span>
                 </div>
+                <p class="role">Growth Software Engineer</p>
+                <p class="location">New York City, NY</p>
+                <ul>
+                  <li>
+                    Led Facebook account recovery A/B tests that drove a projected gain of 6M monthly active
+                    users, confirmed by a long-term holdout. Reduced repeat SMS sends and offered email or
+                    WhatsApp recovery, saving $3.5M annually.
+                  </li>
+                  <li>
+                    Built an agentic AI workflow to review pull request test plans, reducing low-signal test
+                    plans by 22%.
+                  </li>
+                  <li>
+                    Led development of Android QR code login for Instagram for TV in Kotlin and added a
+                    simplified way to create a new TV account.
+                  </li>
+                  <li>
+                    Owned the multi-account recovery roadmap across Facebook and Instagram. Developed logic in
+                    Hack to apply privacy rules before sign-in and rank eligible accounts by recent activity.
+                  </li>
+                </ul>
+              </div>
 
-                <div class="job">
-                    <div class="job-header">
-                        <h3>Capital One</h3>
-                        <span class="date">Jan 2022 – Oct 2023</span>
-                    </div>
-                    <p class="role">Senior Associate Software Engineer</p>
-                    <p class="location">Chicago, IL</p>
-                    <ul>
-                        <li>Managed AWS services including SQS/SNS, Lambda, DynamoDB, IAM, EC2, and S3 to support customer accounts in Credit Card organizations</li>
-                        <li>Implemented automated procedures on AWS, resulting in a 40% reduction in release time for new Docker images</li>
-                        <li>Spearheaded the decommissioning of over 20 AWS legacy services, reducing infrastructure costs by 15% and improving system efficiency</li>
-                        <li>Designed and created an AWS dashboard using React, enabling instant failover of services from East to West regions</li>
-                    </ul>
+              <div class="job">
+                <div class="job-header">
+                  <h3>Capital One</h3>
+                  <span class="date">Jan 2022 – Oct 2023</span>
                 </div>
+                <p class="role">Senior Associate Software Engineer</p>
+                <p class="location">Chicago, IL</p>
+                <ul>
+                  <li>
+                    Built a React dashboard that let operators switch AWS services from the East to the West
+                    region.
+                  </li>
+                  <li>
+                    Automated Docker image releases on AWS, cutting release time by 40%. Retired 20+ legacy
+                    AWS services and reduced infrastructure costs by 15%.
+                  </li>
+                  <li>
+                    Managed Lambda, DynamoDB, SQS, SNS and other AWS services supporting credit card accounts.
+                  </li>
+                </ul>
+              </div>
 
-                <div class="job">
-                    <div class="job-header">
-                        <h3>Epic Systems</h3>
-                        <span class="date">Jul 2019 – Jul 2020</span>
-                    </div>
-                    <p class="role">Software Engineer</p>
-                    <p class="location">Verona, WI</p>
-                    <ul>
-                        <li>Devised a streamlined system leveraging SQL and C# to scan and eliminate duplicate entries within Epic's Reporting Database</li>
-                        <li>Resolved intricate client support tickets related to Epic's data warehouse, Caboodle, employing .NET, SQL, and C#</li>
-                    </ul>
+              <div class="job">
+                <div class="job-header">
+                  <h3>Epic Systems</h3>
+                  <span class="date">Jul 2019 – Jul 2020</span>
                 </div>
+                <p class="role">Software Engineer</p>
+                <p class="location">Verona, WI</p>
+                <ul>
+                  <li>
+                    Built a SQL and C# process to remove duplicate reporting records and resolved client
+                    issues in the Caboodle data warehouse using .NET and SQL.
+                  </li>
+                </ul>
+              </div>
             </div>
-        </div>
-    </section>
+          </div>
+        </section>
 
-    <section id="education" class="education">
-        <div class="container">
+        <section id="entrepreneurship" class="experience">
+          <div class="container">
+            <h2>Entrepreneurship</h2>
+            <div class="experience-list">
+              <div class="job">
+                <div class="job-header">
+                  <h3>Social Media Agency</h3>
+                  <span class="date">Feb 2022 – Present</span>
+                </div>
+                <p class="role">Founder</p>
+                <ul>
+                  <li>
+                    Grew Sweeties Candy Shop NYC’s TikTok following 20× through organic short-form video and
+                    increased weekly revenue by 100% in two weeks.
+                  </li>
+                  <li>
+                    Conceived and pitched a growth campaign for Pinkberry and ran it across multiple channels
+                    to increase foot traffic at NYC stores.
+                  </li>
+                  <li>
+                    Managed venue setup and live media capture for the Short Form Gala, coordinating logistics
+                    and providing real-time photography.
+                  </li>
+                  <li>
+                    Developed a WordPress and Shopify strategy with Comic Book Hideout for online sales and
+                    subscriptions.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="education" class="education">
+          <div class="container">
             <h2>Education</h2>
             <div class="education-list">
-                <div class="edu-card">
-                    <div class="edu-header">
-                        <h3>University of Illinois at Urbana-Champaign</h3>
-                        <span class="date">May 2019</span>
-                    </div>
-                    <p class="degree">Bachelor of Science in Computer Science</p>
-                    <p class="location">Urbana-Champaign, IL</p>
-                    <ul>
-                        <li>Specialized in Software Engineering and Distributed Systems</li>
-                        <li>Completed rigorous coursework in Data Structures, Algorithms, Systems Programming, and Database Systems</li>
-                    </ul>
+              <div class="edu-card">
+                <div class="edu-header">
+                  <h3>University of Illinois at Urbana-Champaign</h3>
+                  <span class="date">May 2019</span>
                 </div>
+                <p class="degree">Bachelor of Science in Computer Science</p>
+                <p class="location">Urbana-Champaign, IL</p>
+                <ul>
+                  <li>Specialized in Software Engineering and Distributed Systems</li>
+                  <li>
+                    Completed rigorous coursework in Data Structures, Algorithms, Systems Programming, and
+                    Database Systems
+                  </li>
+                </ul>
+              </div>
             </div>
-        </div>
-    </section>
+          </div>
+        </section>
 
-    <section id="skills" class="skills">
-        <div class="container">
+        <section id="skills" class="skills">
+          <div class="container">
             <h2>Skills</h2>
             <div class="skills-grid">
-                <div class="skill-card">
-                    <h3>Frontend</h3>
-                    <ul>
-                        <li>React</li>
-                        <li>JavaScript/TypeScript</li>
-                        <li>HTML5 & CSS3</li>
-                        <li>Android Studio</li>
-                    </ul>
-                </div>
-                <div class="skill-card">
-                    <h3>Growth Engineering</h3>
-                    <ul>
-                        <li>A/B Testing & Analytics</li>
-                        <li>User Acquisition & Retention</li>
-                        <li>Telemetry & Data Analysis</li>
-                        <li>Performance Optimization</li>
-                    </ul>
-                </div>
-                <div class="skill-card">
-                    <h3>Full Stack</h3>
-                    <ul>
-                        <li>Python</li>
-                        <li>Java</li>
-                        <li>C++</li>
-                        <li>C#</li>
-                        <li>Hack (PHP)</li>
-                        <li>SQL</li>
-                    </ul>
-                </div>
-                <div class="skill-card">
-                    <h3>AWS & DevOps</h3>
-                    <ul>
-                        <li>Lambda, DynamoDB, SQS/SNS</li>
-                        <li>EC2, S3, IAM</li>
-                        <li>Docker</li>
-                        <li>Jenkins</li>
-                        <li>AWS Certified Developer (2022)</li>
-                    </ul>
-                </div>
+              <div class="skill-card">
+                <h3>Frontend</h3>
+                <ul>
+                  <li>React</li>
+                  <li>JavaScript/TypeScript</li>
+                  <li>HTML5 & CSS3</li>
+                  <li>Android Studio</li>
+                </ul>
+              </div>
+              <div class="skill-card">
+                <h3>Growth Engineering</h3>
+                <ul>
+                  <li>A/B Testing & Analytics</li>
+                  <li>User Acquisition & Retention</li>
+                  <li>Telemetry & Data Analysis</li>
+                  <li>Performance Optimization</li>
+                </ul>
+              </div>
+              <div class="skill-card">
+                <h3>Full Stack</h3>
+                <ul>
+                  <li>Python</li>
+                  <li>Java</li>
+                  <li>Kotlin</li>
+                  <li>C++</li>
+                  <li>C#</li>
+                  <li>Hack (PHP)</li>
+                  <li>SQL</li>
+                </ul>
+              </div>
+              <div class="skill-card">
+                <h3>AWS & DevOps</h3>
+                <ul>
+                  <li>Lambda, DynamoDB, SQS/SNS</li>
+                  <li>EC2, S3, IAM</li>
+                  <li>Docker</li>
+                  <li>Jenkins</li>
+                  <li>AWS Certified Developer (2022)</li>
+                </ul>
+              </div>
             </div>
-        </div>
-    </section>
+          </div>
+        </section>
 
-    <section id="contact" class="contact">
-        <div class="container">
+        <section id="contact" class="contact">
+          <div class="container">
             <h2>Let's Connect</h2>
             <div class="contact-buttons">
-                <a href="mailto:brianzloh@gmail.com" class="contact-btn email-btn">
-                    <span class="icon">📧</span>
-                    <span>Send Email</span>
-                </a>
+              <a href="https://www.linkedin.com/in/bzloh/" target="_blank" rel="noopener noreferrer"
+                >LinkedIn ↗</a
+              >
+              &nbsp;
+              <a href="mailto:brianzloh@gmail.com" class="contact-btn email-btn">
+                <span class="icon">📧</span>
+                <span>Send Email</span>
+              </a>
             </div>
-        </div>
-    </section>
-
-    <footer>
-        <div class="container">
-            <p>&copy; 2026 Brian Loh. All rights reserved.</p>
-        </div>
-    </footer>
-
-    <script src="js/script.js"></script>
-</body>
+          </div>
+        </section>
+      </article>
+    </main>
+    <script src="/js/home.js"></script>
+  </body>
 </html>
