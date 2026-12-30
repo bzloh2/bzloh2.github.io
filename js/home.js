@@ -176,17 +176,21 @@ function ask(q) {
     "contact",
   ];
   $("#query").textContent = q;
-  $("#reply").textContent = message || (topic === "Resume" ? "Here’s my resume." : topic);
-  const link = $("#more");
-  const external = destination.startsWith("/");
-  link.href = external ? destination : "#" + destination;
-  link.textContent = external
-    ? "Explore " + pages[urls.indexOf(destination.slice(1, -1))] + " ↗"
-    : "View " + document.getElementById(destination).querySelector("h2").textContent + " ↓";
-  link.hidden = ["Resume", "Other", "Contact", "Leaving Meta", "Dream job", "Joke"].includes(topic);
-  $("#linkedin").hidden = topic !== "Contact";
-  $("#meeting").hidden =
-    !/meeting|schedule/i.test(q) && !["Hiring", "Leaving Meta", "Dream job"].includes(topic);
+  const reply = $("#reply");
+  reply.textContent = message || "Here’s my resume.";
+  if (topic === "Contact") {
+    const linkedin = document.createElement("a");
+    linkedin.href = "https://www.linkedin.com/in/bzloh/";
+    linkedin.textContent = "LinkedIn";
+    reply.replaceChildren("You can find me on ", linkedin, " or send me an email.");
+  } else if (!message && topic !== "Resume") {
+    const link = document.createElement("a");
+    link.href = destination.startsWith("/") ? destination : "#" + destination;
+    link.textContent = destination.startsWith("/") ? "Explore " + topic + " ↗" : "View " + topic + " ↓";
+    reply.replaceChildren(link);
+  }
+  $(".reply-links a").href = "mailto:brianzloh@gmail.com" +
+    (/meeting|schedule/i.test(q) ? "?subject=Schedule%20a%20Meeting" : "");
   $("#result").hidden = false;
   $("#result").scrollIntoView({
     behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
